@@ -18,7 +18,7 @@ class AndroidBuildTest : E2eTest() {
     @Test
     fun javaAndroidAppBuildsInstallsAndBundles() {
         val name = uniqueName("JApp")
-        val pkg = createProject("Android App", name)
+        val pkg = createProject("Empty Views Activity", name)
         run("Run Debug · app")
         installThroughSystemInstaller(pkg)
         // The IDE launches the app it just installed; come back to the IDE (it reopens the project).
@@ -34,7 +34,7 @@ class AndroidBuildTest : E2eTest() {
     @Test
     fun composeAppPreviewsAndInstalls() {
         val name = uniqueName("CApp")
-        val pkg = createProject("Jetpack Compose App", name)
+        val pkg = createProject("Empty Compose Activity", name)
         // The template resolves Compose from Maven before the editor can analyse or preview it.
         poll(PROJECT_TIMEOUT) { findNow("Resolving dependencies…").let { if (it == null) true else null } }
         openFile("MainActivity")

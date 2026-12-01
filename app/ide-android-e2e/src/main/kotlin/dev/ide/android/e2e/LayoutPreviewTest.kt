@@ -14,7 +14,7 @@ class LayoutPreviewTest : E2eTest() {
 
     @Test
     fun templateLayoutPreviewsAndListsItsViews() {
-        createProject("Android App", uniqueName("Lay"))
+        createProject("Empty Views Activity", uniqueName("Lay"))
         openFile("activity_main")
         click(Regex("^(Preview|Design)$"), PROJECT_TIMEOUT)
 

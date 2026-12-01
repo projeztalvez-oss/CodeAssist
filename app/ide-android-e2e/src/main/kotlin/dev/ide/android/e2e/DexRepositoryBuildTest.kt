@@ -29,7 +29,7 @@ class DexRepositoryBuildTest : E2eTest() {
     fun aNewComposeAppsLibrariesArrivePreDexed() {
         assumeTrue("needs -e dexPackUrl <staging pack base url>", packUrl != null)
         val name = uniqueName("Pack")
-        createProject("Jetpack Compose App", name)
+        createProject("Empty Compose Activity", name)
         val dir = projectDir(name)
         poll(PROJECT_TIMEOUT * 2, 2_000) {
             shell("cat $dir/.platform/libraries.json $dir/.platform/workspace.json").takeIf { "material3" in it }

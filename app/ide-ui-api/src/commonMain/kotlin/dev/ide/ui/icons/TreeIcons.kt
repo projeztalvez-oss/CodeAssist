@@ -108,11 +108,11 @@ object TreeIcons {
         register("build-output", TreeIcon.Folder(CaIcons.folder, CaIcons.folderOpen, IconTint.Warning))
         register("package", TreeIcon.Glyph(CaIcons.pkg, IconTint.Secondary))
         register("folder", TreeIcon.Folder(CaIcons.folder, CaIcons.folderOpen, IconTint.Secondary))
-        register("manifest", TreeIcon.Glyph(CaIcons.file, IconTint.Fixed(androidGreen)))
+        register("manifest", TreeIcon.Glyph(CaIcons.androidLogo, IconTint.Fixed(androidGreen)))
         register("file", fallback)
-        register("java", TreeIcon.Badge("J", Color(0xFFD9A066)))
-        register("kotlin", TreeIcon.Badge("K", Color(0xFFCD7EE0)))
-        register("xml", TreeIcon.Badge("‹›", Color(0xFF61AFEF)))
+        register("java", TreeIcon.Glyph(CaIcons.fileJava, IconTint.Fixed(Color(0xFFE58A42))))
+        register("kotlin", TreeIcon.Glyph(CaIcons.fileKotlin, IconTint.Fixed(Color(0xFFAA75F5))))
+        register("xml", TreeIcon.Glyph(CaIcons.code, IconTint.Fixed(Color(0xFF61AFEF))))
         // ProGuard/R8 keep-rule files (`proguard-rules.pro`, `consumer-rules.pro`) — the shrinker config.
         register("proguard", TreeIcon.Badge("R8", Color(0xFF56B6C2)))
         // AIDL interface definitions: Binder IPC, so the android-green family.
@@ -128,8 +128,15 @@ object TreeIcons {
         register("text", TreeIcon.Glyph(CaIcons.docText, IconTint.Tertiary))
         // Raster/vector images — the image glyph, theme-blue (a plain image, not the android-green res set).
         register("image", TreeIcon.Glyph(CaIcons.image, IconTint.Info))
-        // Groovy Gradle scripts (a `.gradle.kts` shows as Kotlin) + VCS metadata.
-        register("gradle", TreeIcon.Badge("G", Color(0xFF6BA84F)))
+        // Gradle scripts (Groovy and Kotlin DSL) + VCS metadata.
+        register("gradle", TreeIcon.Glyph(CaIcons.fileGradle, IconTint.Fixed(Color(0xFF6BA84F))))
+        register("kotlin-script", TreeIcon.Glyph(CaIcons.terminal, IconTint.Fixed(Color(0xFFAA75F5))))
+        register("c", TreeIcon.Badge("C", Color(0xFF5395D5)))
+        register("cpp", TreeIcon.Badge("C+", Color(0xFF6696E8)))
+        register("header", TreeIcon.Badge("H", Color(0xFF8F9FBD)))
+        register("binary", TreeIcon.Glyph(CaIcons.box, IconTint.Tertiary))
+        register("android-artifact", TreeIcon.Glyph(CaIcons.box, IconTint.Fixed(androidGreen)))
+        register("firebase", TreeIcon.Glyph(CaIcons.fileFirebase, IconTint.Fixed(Color(0xFFFFA000))))
         register("git", TreeIcon.Glyph(CaIcons.gitBranch, IconTint.Fixed(Color(0xFFDE6E43))))
     }
 }
@@ -145,6 +152,7 @@ object TreeIcons {
 fun fileIconId(fileName: String): String = when {
     // Exact-name matches first (they'd otherwise be caught by an extension rule, e.g. AndroidManifest → xml).
     fileName == "AndroidManifest.xml" -> "manifest"
+    fileName == "google-services.json" -> "firebase"
     // A plugin's file types, before the extension rules below and after the exact names above: a plugin may
     // claim a suffix the IDE also knows, but must not take `AndroidManifest.xml` away from the manifest by
     // claiming `.xml`.
@@ -153,9 +161,15 @@ fun fileIconId(fileName: String): String = when {
     fileName == ".editorconfig" -> "editorconfig"
     fileName.endsWith(".pro") -> "proguard"
     fileName.endsWith(".aidl") -> "aidl"
-    fileName.endsWith(".java") -> "java"
-    fileName.endsWith(".kt") || fileName.endsWith(".kts") -> "kotlin"
-    fileName.endsWith(".gradle") -> "gradle"
+    fileName.endsWith(".gradle.kts", ignoreCase = true) || fileName.endsWith(".gradle", ignoreCase = true) -> "gradle"
+    fileName.endsWith(".kts", ignoreCase = true) -> "kotlin-script"
+    fileName.endsWith(".c", ignoreCase = true) -> "c"
+    fileName.endsWith(".cpp", ignoreCase = true) || fileName.endsWith(".cc", ignoreCase = true) || fileName.endsWith(".cxx", ignoreCase = true) -> "cpp"
+    fileName.endsWith(".h", ignoreCase = true) || fileName.endsWith(".hpp", ignoreCase = true) || fileName.endsWith(".hh", ignoreCase = true) -> "header"
+    fileName.endsWith(".so", ignoreCase = true) || fileName.endsWith(".a", ignoreCase = true) -> "binary"
+    fileName.endsWith(".apk", ignoreCase = true) || fileName.endsWith(".aab", ignoreCase = true) || fileName.endsWith(".aar", ignoreCase = true) -> "android-artifact"
+    fileName.endsWith(".java", ignoreCase = true) -> "java"
+    fileName.endsWith(".kt", ignoreCase = true) -> "kotlin"
     fileName.endsWith(".xml") -> "xml"
     fileName.endsWith(".json") -> "json"
     fileName.endsWith(".toml") -> "toml"

@@ -19,7 +19,7 @@ class KspRoomTest : E2eTest() {
     @Test
     fun roomGeneratesItsDatabaseThroughKsp() {
         val name = uniqueName("Room")
-        createProject("Android App", name, listOf("Kotlin"))
+        createProject("Empty Views Activity", name, listOf("Kotlin"))
         val dir = projectDir(name)
         // Read while the app runs: what it just wrote may not be visible to the shell yet.
         val toml = "$dir/app/module.toml"

@@ -19,6 +19,7 @@ object AndroidFileIconProvider : FileIconProvider {
     override fun iconFor(target: IconTarget): String? = when (target) {
         is IconTarget.File -> when {
             target.fileName == "AndroidManifest.xml" -> "manifest"
+            target.fileName == "google-services.json" -> "firebase"
             // ProGuard/R8 keep-rule files: `proguard-rules.pro`, `consumer-rules.pro`, any `*.pro`.
             target.fileName.endsWith(".pro") -> "proguard"
             target.fileName.endsWith(".aidl") -> "aidl"

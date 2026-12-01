@@ -17,7 +17,7 @@ class ReleaseBuildTest : E2eTest() {
     @Test
     fun minifiedReleaseBundleBuildsWithInProcessR8() {
         val name = uniqueName("Rel")
-        createProject("Android App", name)
+        createProject("Empty Views Activity", name)
 
         // Minify has no switch in the UI: users set it in module.toml, which is what this does (with the app
         // stopped, so it reads the edit when the project opens again).

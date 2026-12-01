@@ -23,7 +23,7 @@ import dev.ide.platform.log.Log
  */
 object JetpackComposeAppTemplate : ProjectTemplate {
     override val id = TemplateId("compose-app")
-    override val displayName = "Jetpack Compose App"
+    override val displayName = "Empty Compose Activity"
     override val description = "An Android app with a Jetpack Compose UI and @Preview composables you can render in the editor."
     override val category = TemplateCategory.ANDROID
     override val iconId = "module.android"

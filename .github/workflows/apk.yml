@@ -2,7 +2,7 @@ name: APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, 'build/**' ]
   pull_request:
   workflow_dispatch:
 

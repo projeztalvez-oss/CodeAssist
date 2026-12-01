@@ -24,7 +24,7 @@ class DexPrefetchBuildTest : E2eTest() {
     fun aBuildAfterThePrefetchDownloadsNothing() {
         assumeTrue("needs -e dexPackUrl <staging pack base url>", packUrl != null)
         val name = uniqueName("Pre")
-        createProject("Jetpack Compose App", name)
+        createProject("Empty Compose Activity", name)
         val dir = projectDir(name)
         poll(PROJECT_TIMEOUT * 2, 2_000) {
             shell("cat $dir/.platform/libraries.json $dir/.platform/workspace.json").takeIf { "material3" in it }

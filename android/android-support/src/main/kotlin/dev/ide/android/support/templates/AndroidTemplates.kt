@@ -100,8 +100,8 @@ internal object AndroidTemplateSupport {
  */
 object AndroidAppTemplate : ProjectTemplate {
     override val id = TemplateId("android-app")
-    override val displayName = "Android App"
-    override val description = "A native Android application that builds to an installable APK."
+    override val displayName = "Empty Views Activity"
+    override val description = "A Java or Kotlin starter app with an XML layout, launcher activity and native Android build configuration."
     override val category = TemplateCategory.ANDROID
     override val iconId = "module.android"
 

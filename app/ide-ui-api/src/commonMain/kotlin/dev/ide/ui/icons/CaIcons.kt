@@ -72,6 +72,12 @@ object CaIcons {
         return b.build()
     }
 
+    // Original small file glyphs, drawn on the same 24-grid as the existing icon family.
+    val fileJava = build("file-java", s("M5 10h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"), s("M17 11h2a2 2 0 0 1 0 4h-2M4 21h16M10 7c-3-3 4-3 2-6M14 7c-1-2 2-2 2-4"))
+    val fileKotlin = build("file-kotlin", f("M3 3h18l-9 9 9 9H3Z"))
+    val fileGradle = build("file-gradle", s("M4 17v-4a6 6 0 0 1 6-6h6l2-3 3 2-2 5v5h-3v-3h-4v4H9v-3H7v3Z"), circle(15.5f, 9.5f, 0.8f, true))
+    val fileFirebase = build("file-firebase", f("M4 17l3-14 4 8 4-8 5 14-8 5Z"), s("M4 17L15 3"))
+
     val chevronRight = mirroring("chevron-right", s("M9 6l6 6-6 6"))
     val chevronLeft = mirroring("chevron-left", s("M15 6l-6 6 6 6"))
     val chevronDown = build("chevron-down", s("M6 9l6 6 6-6"))

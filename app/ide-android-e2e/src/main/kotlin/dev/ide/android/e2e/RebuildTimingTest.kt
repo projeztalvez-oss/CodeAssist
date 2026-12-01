@@ -25,7 +25,7 @@ class RebuildTimingTest : E2eTest() {
     @Test
     fun editAndRebuild() {
         val name = uniqueName("Loop")
-        val pkg = createProject("Jetpack Compose App", name)
+        val pkg = createProject("Empty Compose Activity", name)
         val dir = projectDir(name)
         poll(PROJECT_TIMEOUT * 2, 2_000) {
             (readNow("$dir/.platform/libraries.json") + readNow("$dir/.platform/workspace.json")).takeIf { "material3" in it }
@@ -47,7 +47,7 @@ class RebuildTimingTest : E2eTest() {
     @Test
     fun editAndRunApk() {
         val name = uniqueName("Apk")
-        val pkg = createProject("Jetpack Compose App", name)
+        val pkg = createProject("Empty Compose Activity", name)
         val dir = projectDir(name)
         poll(PROJECT_TIMEOUT * 2, 2_000) {
             (readNow("$dir/.platform/libraries.json") + readNow("$dir/.platform/workspace.json")).takeIf { "material3" in it }
